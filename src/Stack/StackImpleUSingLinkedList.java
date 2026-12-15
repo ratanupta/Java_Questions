@@ -8,15 +8,14 @@ public class StackImpleUSingLinkedList {
         this.size = 0;
     }
 
-   public  void push(int data){
+    public void push(int data) {
+
         Node newNode = new Node(data);
-        if(this.top == null){
-            System.out.println("Stack underflow");
-        }
-        newNode.next = this.top;
-        this.top = newNode;
+        Node oldTop = top;
+        newNode.next = oldTop;
+        top = newNode;
         size++;
-   }
+    }
 
    public  int pop(){
         if(this.top == null){
@@ -75,23 +74,16 @@ public class StackImpleUSingLinkedList {
         stack.push(70);
         System.out.println("Stack elements:");
         stack.display();
-
         System.out.println("Stack size: " + stack.size());
-
         System.out.println("Top element: " + stack.peak());
-
         System.out.println("Removed element: " + stack.pop());
-
         System.out.println("After pop:");
         stack.display();
-
         System.out.println("Stack size: " + stack.size());
-
         System.out.println("Is stack empty? " + stack.isEmpty());
         stack.display();
         stack.pop();
         System.out.println("After pop:");
         stack.display();
-
     }
 }
