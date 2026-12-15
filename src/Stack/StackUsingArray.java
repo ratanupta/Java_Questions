@@ -1,87 +1,94 @@
 package Stack;
 
 public class StackUsingArray {
-    private int[] array;
-    private int top;
-    private int capacity;
-
-    //initilize constructor
-    public StackUsingArray(int capacity) {
-        array = new int[capacity];
+     private int[] stack;
+     private int top;
+     private int capacity;
+     public StackUsingArray(int size) {
+        stack = new int[size];
         top = -1;
-        this.capacity = capacity;
-    }
+        capacity = size;
+     }
 
-    //insert element in the array
-    public void push(int value) {
-        if(top == capacity - 1){
-            System.out.println("Stack OverFlow");
-            return;
-        }
-        top++;
-        array[top] = value;
-    }
+     public void push(int value) {
+         if(top == capacity-1){
+             System.out.println("Stack is full");
+             return;
+         }
+         top++;
+         stack[top] = value;
+     }
 
-    //remove elemet from the top
-    public int pop() {
-        if(top == -1){
-            System.out.println("Stack Underflow");
-            return -1;
-        }
+     public int pop() {
+         if(top == -1){
+             System.out.println("Stack is empty");
+             return -1;
+         }
+         return stack[top--];
+     }
 
-        int removedElement = array[top];
-        top--;
-        return removedElement;
-    }
+     public int peek() {
+         if(top == -1){
+             System.out.println("Stack is empty");
+             return -1;
+         }
+         return stack[top];
+     }
 
-    // find the top element from the array
-    public int peak() {
-        if(top == -1){
-            System.out.println("Stack is empty");
-            return -1;
-        }
-        return array[top];
-    }
+     public boolean isEmpty() {
+         if(top == -1){
+             System.out.println("Stack is empty");
+             return true;
+         }
+         return false;
+     }
+     public int size() {
+         return top+1;
+     }
 
-    public boolean isEmpty() {
-        return top == -1;
-    }
-    public boolean isFull() {
-        return top == capacity-1;
-    }
-
-    public int size() {
-        return top+1;
-    }
-    public boolean display() {
+    public void display() {
         if(top == -1){
             System.out.println("Stack is empty");
-            return false;
         }
         for(int i = top ; i >= 0 ; i--){
-            System.out.print(array[i] + " ");
+            System.out.println(stack[i] + " ");
         }
-        return false;
+
     }
 
-    public static void main(String[] args){
+    public static void main(String[] args) {
+
         StackUsingArray stackUsingArray = new StackUsingArray(5);
-        stackUsingArray.peak();
+
+        stackUsingArray.peek();
+
         stackUsingArray.push(1);
         stackUsingArray.push(2);
         stackUsingArray.push(3);
-        System.out.println(stackUsingArray.size());
+
+        System.out.println("Size: " + stackUsingArray.size());
+
         stackUsingArray.push(4);
         stackUsingArray.push(5);
-        System.out.println(stackUsingArray.display());
-        stackUsingArray.pop();
-        System.out.println(stackUsingArray.display());
-        stackUsingArray.pop();
-        System.out.println(stackUsingArray.display());
-        stackUsingArray.pop();
-        System.out.println(stackUsingArray.display());
 
+        System.out.println("Initial Stack:");
+        stackUsingArray.display();
 
-        System.out.println(stackUsingArray.peak());l
+        stackUsingArray.pop();
+
+        System.out.println("After first pop:");
+        stackUsingArray.display();
+
+        stackUsingArray.pop();
+
+        System.out.println("After second pop:");
+        stackUsingArray.display();
+
+        stackUsingArray.pop();
+
+        System.out.println("After third pop:");
+        stackUsingArray.display();
+
+        System.out.println("Top element: " + stackUsingArray.peek());
     }
 }
