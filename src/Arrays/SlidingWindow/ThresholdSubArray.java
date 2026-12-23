@@ -11,9 +11,7 @@ public class ThresholdSubArray {
     }
 
     public int numOfSubarrays(int[] arr, int k, int threshold) {
-
         int sum = 0;
-
         int count = 0;
         for (int i = 0; i < k; i++) {
             sum += arr[i];
@@ -29,7 +27,6 @@ public class ThresholdSubArray {
                 count++;
             }
         }
-
         return count;
     }
 }

@@ -7,12 +7,12 @@ public class PalindromeArray {
         int rightPointer = array.length-1;
         boolean isPalindrome = true;
         while (leftPointer < rightPointer){
-            if(array[leftPointer] != array[rightPointer]){
-                isPalindrome = false;
-                break;
-            }
-            leftPointer++;
-            rightPointer--;
+           if(array[leftPointer] != array[rightPointer]){
+               isPalindrome = false;
+               break;
+           }
+           leftPointer++;
+           rightPointer--;
         }
         if(isPalindrome){
             System.out.println("The array is a palindrome.");

@@ -1,9 +1,11 @@
 package Stack;
 
 public class StackUsingArray {
+
      private int[] stack;
      private int top;
      private int capacity;
+
      public StackUsingArray(int size) {
         stack = new int[size];
         top = -1;
@@ -11,20 +13,23 @@ public class StackUsingArray {
      }
 
      public void push(int value) {
-         if(top == capacity-1){
-             System.out.println("Stack is full");
-             return;
-         }
-         top++;
-         stack[top] = value;
+        if(top == capacity - 1){
+            System.out.println("Stack is full");
+            return;
+        }
+        top++;
+        stack[top] =  value;
+
      }
 
      public int pop() {
-         if(top == -1){
-             System.out.println("Stack is empty");
-             return -1;
-         }
-         return stack[top--];
+      if(top == -1){
+          System.out.println("Stack is empty");
+          return -1;
+      }
+      int removeValue = stack[top];
+      top--;
+      return removeValue;
      }
 
      public int peek() {
@@ -42,6 +47,7 @@ public class StackUsingArray {
          }
          return false;
      }
+
      public int size() {
          return top+1;
      }
@@ -57,37 +63,14 @@ public class StackUsingArray {
     }
 
     public static void main(String[] args) {
-
-        StackUsingArray stackUsingArray = new StackUsingArray(5);
-
+         StackUsingArray stackUsingArray = new StackUsingArray(5);
         stackUsingArray.peek();
-
         stackUsingArray.push(1);
         stackUsingArray.push(2);
         stackUsingArray.push(3);
 
-        System.out.println("Size: " + stackUsingArray.size());
-
-        stackUsingArray.push(4);
-        stackUsingArray.push(5);
-
-        System.out.println("Initial Stack:");
         stackUsingArray.display();
-
         stackUsingArray.pop();
-
-        System.out.println("After first pop:");
-        stackUsingArray.display();
-
-        stackUsingArray.pop();
-
-        System.out.println("After second pop:");
-        stackUsingArray.display();
-
-        stackUsingArray.pop();
-
-        System.out.println("After third pop:");
-        stackUsingArray.display();
 
         System.out.println("Top element: " + stackUsingArray.peek());
     }

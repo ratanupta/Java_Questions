@@ -14,22 +14,25 @@ public class ContainerWithMostWater {
     }
 
     public int findMostWaterInContainer(int[] height){
-        int maxArea = 0;
-        int leftPointer = 0;
-        int rightPointer = height.length-1;
-        while (leftPointer <= rightPointer){
-            int widthOfContainer = rightPointer-leftPointer;
-            int heightOfMaxWater = Math.min(height[leftPointer] , height[rightPointer]);
-            int area = widthOfContainer * heightOfMaxWater;
-            maxArea = Math.max(maxArea , area);
-            if(height[leftPointer] < height[rightPointer]){
-                leftPointer++;
-            }
-            else {
-                rightPointer--;
-            }
-        }
-        return maxArea;
+       int leftPointer = 0;
+       int rightPointer =  height.length - 1;
+       int maxWater = 0;
+       int area = 0;
+       int minheight = 0;
+       int width = 0;
+       while(leftPointer < rightPointer){
+           width = rightPointer - leftPointer ;
+           minheight = Math.min(height[leftPointer],height[rightPointer]);
+           area = width*minheight;
+           maxWater = Math.max(area, maxWater);
+           if(height[leftPointer] < height[rightPointer]){
+               leftPointer++;
+           }
+           else{
+               rightPointer--;
+           }
+       }
+       return maxWater;
     }
 
 }

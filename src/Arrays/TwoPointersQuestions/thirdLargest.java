@@ -3,7 +3,7 @@ package Arrays.TwoPointersQuestions;
 public class thirdLargest {
 
     public static void main(String[] args) {
-        int[] array1 = {1, 2, 73, 45, 55};
+        int[] array1 = {1, 2, 73, 45};
         thirdLargest obj = new thirdLargest();
         int thirdLargest = obj.findThirdLargest(array1);
         if (thirdLargest == Integer.MIN_VALUE) {
@@ -18,19 +18,20 @@ public class thirdLargest {
         int secondLargest = Integer.MIN_VALUE;
         int thirdLargest = Integer.MIN_VALUE;
         for (int i = 0; i < array.length; i++) {
-            if (array[i] > firstLargest) {
-                thirdLargest = secondLargest;
-                secondLargest = firstLargest;
-                firstLargest = array[i];
-
-            } else if (array[i] > secondLargest && array[i] != firstLargest) {
-                thirdLargest = secondLargest;
-                secondLargest = array[i];
-            } else {
-                if (array[i] > thirdLargest && array[i] != secondLargest && array[i] != firstLargest) {
-                    thirdLargest = array[i];
-                }
-            }
+           if(array[i] > firstLargest){
+               thirdLargest = secondLargest;
+               secondLargest = firstLargest;
+               firstLargest = array[i];
+           }
+           else if(array[i] > secondLargest && array[i] != firstLargest){
+               thirdLargest = secondLargest;
+               secondLargest = array[i];
+           }
+           else {
+               if(array[i] > thirdLargest && array[i] != secondLargest && array[i] != firstLargest) {
+                   thirdLargest = array[i];
+               }
+           }
         }
         return thirdLargest;
     }
