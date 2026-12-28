@@ -18,7 +18,6 @@ public class FourSum {
             return result;
         }
         Arrays.sort(nums);
-
         for (int i = 0; i < nums.length - 3; i++) {
             if (i > 0 && nums[i] == nums[i - 1]) continue; // skip duplicates for the first number
             for (int j = i + 1; j < nums.length - 2; j++) {

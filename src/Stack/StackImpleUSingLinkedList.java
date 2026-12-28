@@ -9,12 +9,10 @@ public class StackImpleUSingLinkedList {
     }
 
     public void push(int data) {
-
-        Node newNode = new Node(data);
-        Node oldTop = top;
-        newNode.next = oldTop;
-        top = newNode;
-        size++;
+        Node newNode = new Node(data); // ek node bnaya jise hum add karege
+        newNode.next = top; // top ko hum newNode ka next bana dege
+        top = newNode; // new node ko hum top mai dal dege
+        size++; // size ko bada dege
     }
 
    public  int pop(){
@@ -22,12 +20,11 @@ public class StackImpleUSingLinkedList {
             System.out.println("Stack underflow");
             return -1;
         }
-        int removedItem = this.top.data;
+        int removeValue = top.data;
         this.top = top.next;
         size--;
-        return removedItem;
-
-   }
+        return removeValue;
+    }
 
    public int peak(){
         if(this.top == null){
@@ -62,9 +59,7 @@ public class StackImpleUSingLinkedList {
     }
 
     public static void main(String[] args) {
-
         StackImpleUSingLinkedList stack = new StackImpleUSingLinkedList();
-
         stack.push(10);
         stack.push(20);
         stack.push(30);
@@ -72,18 +67,11 @@ public class StackImpleUSingLinkedList {
         stack.push(50);
         stack.push(60);
         stack.push(70);
-        System.out.println("Stack elements:");
         stack.display();
-        System.out.println("Stack size: " + stack.size());
         System.out.println("Top element: " + stack.peak());
-        System.out.println("Removed element: " + stack.pop());
-        System.out.println("After pop:");
         stack.display();
-        System.out.println("Stack size: " + stack.size());
-        System.out.println("Is stack empty? " + stack.isEmpty());
         stack.display();
         stack.pop();
-        System.out.println("After pop:");
         stack.display();
     }
 }

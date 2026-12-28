@@ -27,15 +27,5 @@ public class RightArrayRotateByK {
             System.out.print(" "+temp[i]);
         }
 
-//        for(int i = k-1; i < nums.length ;i++){
-//            temp[j++] = nums[i];
-//        }
-//        for(int i = 0 ; i < k-1 ; i++){
-//            temp[j++] = nums[i];
-//        }
-//        for(int i = 0 ; i< temp.length ; i++){
-//            System.out.print(" "+temp[i]);
-//        }
-
     }
 }
